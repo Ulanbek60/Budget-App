@@ -1,0 +1,16 @@
+{
+  "income": 17000,
+  "expenses": [
+    {
+      "id": "b2d1ab9f-1e8e-42f4-a61e-6ec570e75442",
+      "amount": 1000,
+      "category": "food",
+      "createdAt": "2026-04-17T17:59:36.370Z"
+    }
+  ],
+  "period": {
+    "startDate": "2026-04-17",
+    "endDate": "2026-05-17"
+  },
+  "updatedAt": "2026-04-17T18:20:33.545Z"
+}

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #0d1511;
+  --color-card: #13201a;
+  --color-surface: #182821;
+  --color-ink: #ecf5ee;
+  --color-muted: rgba(236, 245, 238, 0.62);
+  --color-line: rgba(118, 168, 128, 0.16);
+  --color-accent: #5c9d70;
+  --color-flower: rgba(124, 187, 126, 0.12);
+  --color-flower-strong: rgba(93, 160, 105, 0.18);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 16px 40px rgba(0, 0, 0, 0.22);
+  --radius-card: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at top left, rgba(108, 165, 115, 0.16), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(51, 104, 63, 0.18), transparent 30%),
+    linear-gradient(180deg, #0e1712 0%, var(--color-bg) 100%);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(118, 168, 128, 0.28);
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto flex min-h-screen w-full max-w-md flex-col px-4 py-4;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .panel {
+    @apply relative overflow-hidden rounded-[var(--radius-card)] border border-[color:var(--color-line)] bg-[color:var(--color-card)] shadow-[var(--shadow-card)];
+  }
+
+  .panel-bloom {
+    background-image:
+      radial-gradient(circle at calc(100% - 34px) 30px, var(--color-flower) 0 10px, transparent 11px),
+      radial-gradient(circle at calc(100% - 22px) 42px, var(--color-flower-strong) 0 10px, transparent 11px),
+      radial-gradient(circle at calc(100% - 46px) 42px, var(--color-flower) 0 10px, transparent 11px),
+      radial-gradient(circle at calc(100% - 34px) 54px, rgba(129, 181, 128, 0.1) 0 10px, transparent 11px),
+      radial-gradient(circle at calc(100% - 34px) 42px, rgba(112, 181, 120, 0.16) 0 6px, transparent 7px),
+      radial-gradient(circle at 28px calc(100% - 28px), rgba(148, 194, 145, 0.08) 0 9px, transparent 10px),
+      radial-gradient(circle at 40px calc(100% - 18px), rgba(86, 145, 92, 0.12) 0 9px, transparent 10px),
+      linear-gradient(180deg, rgba(19, 32, 26, 0.98), rgba(19, 32, 26, 0.98));
+    background-repeat: no-repeat;
+  }
+
+  .metric-card {
+    background-image:
+      radial-gradient(circle at calc(100% - 18px) 18px, rgba(115, 176, 116, 0.07) 0 7px, transparent 8px),
+      radial-gradient(circle at calc(100% - 9px) 27px, rgba(82, 146, 91, 0.1) 0 7px, transparent 8px),
+      radial-gradient(circle at calc(100% - 27px) 27px, rgba(139, 196, 139, 0.06) 0 7px, transparent 8px);
+    background-repeat: no-repeat;
+  }
+
+  .label {
+    @apply text-sm font-medium text-[color:var(--color-muted)];
+  }
+
+  .money-input {
+    @apply mt-2 w-full rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-4 py-3 text-xl font-medium tracking-tight text-[color:var(--color-ink)] outline-none transition;
+  }
+
+  .money-input:focus {
+    @apply border-[color:var(--color-accent)] ring-2 ring-emerald-900/60;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-2xl bg-[color:var(--color-accent)] px-5 py-3 text-sm font-medium text-white transition;
+  }
+
+  .primary-button:hover {
+    @apply bg-[color:#4c8660];
+  }
+
+  .primary-button:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  .secondary-chip {
+    @apply inline-flex items-center justify-center rounded-2xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition;
+  }
+
+  .secondary-chip[data-active="true"] {
+    @apply border-[color:var(--color-accent)] bg-[color:var(--color-accent)] text-white;
+  }
+}
